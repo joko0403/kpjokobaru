@@ -11,27 +11,34 @@ use App\Http\Controllers\DonationController;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
+| Definisi route utama aplikasi Qur'an E-Mufassir.
+| Semua route menggunakan middleware group "web".
 |
 */
 
-
+// =====================================================
+//  HALAMAN PUBLIK
+// =====================================================
 Route::get('/', [ChapterController::class, 'index'])->name('home');
 Route::get('/surah/{chapter}', [ChapterController::class, 'show'])->name('ayat');
 
-
-Route::group(['middleware' => ['auth','user']], function () {
-    Route::get('/chatbot-quran', [ChatbotController::class, 'indexQuranChatbot'])->name('quran-chat');
-
-    Route::get('/chatbot-azhar', [ChatbotController::class, 'indexAzharChatbot'])->name('azhar-chat');
-
-    Route::get('/chatbot-aljalalain', [ChatbotController::class, 'indexAljalalainChatbot'])->name('aljalalain-chat');
-
-    Route::get('/chatbot-ibnKatsir', [ChatbotController::class, 'indexIbnKatsirChatbot'])->name('ibnKatsir-chat');
-});
+// =====================================================
+//  HALAMAN DONASI
+// =====================================================
 Route::get('/donation', [DonationController::class, 'index'])->name('donation');
 Route::post('/add-donation', [DonationController::class, 'store'])->name('add-donation');
 
+// =====================================================
+//  CHATBOT (Memerlukan Login)
+// =====================================================
+Route::group(['middleware' => ['auth', 'user']], function () {
+    Route::get('/chatbot-quran', [ChatbotController::class, 'indexQuranChatbot'])->name('quran-chat');
+    Route::get('/chatbot-azhar', [ChatbotController::class, 'indexAzharChatbot'])->name('azhar-chat');
+    Route::get('/chatbot-aljalalain', [ChatbotController::class, 'indexAljalalainChatbot'])->name('aljalalain-chat');
+    Route::get('/chatbot-ibnKatsir', [ChatbotController::class, 'indexIbnKatsirChatbot'])->name('ibnKatsir-chat');
+});
+
+// =====================================================
+//  AUTH (Login, Register, dll.)
+// =====================================================
 Auth::routes();
